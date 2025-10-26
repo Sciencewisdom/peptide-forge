@@ -1,0 +1,47 @@
+# Model Configuration
+model:
+  name: "facebook/esm2_t30_150M_UR50D"
+  device: "cpu"  # or "cuda"
+  precision: "fp32"  # fp16 or fp32
+  batch_size: 16
+  enabled: false  # ESM-2功能默认关闭,可手动开启
+
+# Generation Parameters
+generation:
+  default_num_candidates: 100
+  max_sequence_length: 50
+  min_sequence_length: 5
+  mutation_rate: 0.3
+  max_mutations_per_sequence: 3
+
+# Property Prediction
+properties:
+  calculate:
+    - molecular_weight
+    - charge
+    - hydrophobicity
+    - isoelectric_point
+    - instability_index
+    - aliphatic_index
+    - aromaticity
+  
+  thresholds:
+    solubility_charge_min: -2
+    solubility_charge_max: 2
+    stability_index_max: 40
+    max_molecular_weight: 3000
+
+# Scoring Weights
+scoring:
+  weights:
+    solubility: 0.3
+    stability: 0.3
+    synthesizability: 0.2
+    novelty: 0.2
+
+# UI Configuration
+ui:
+  title: "🧬 PeptideForge - AI多肽设计平台"
+  page_icon: "🧬"
+  layout: "wide"
+  theme: "light"

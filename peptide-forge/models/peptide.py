@@ -3,7 +3,7 @@ Peptide data model with properties calculation.
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, Optional
+from typing import Dict, Optional, List, Any
 import numpy as np
 
 
@@ -18,12 +18,18 @@ class PeptideSequence:
         score: Overall quality score (0-100)
         embedding: Optional ESM-2 embedding vector
         structure_pdb: Optional 3D structure in PDB format
+        similar_peptides: List of similar known peptides
+        secondary_structure: Secondary structure prediction results
+        source_template: Source template if generated from template
     """
     sequence: str
     properties: Dict[str, float] = field(default_factory=dict)
     score: float = 0.0
     embedding: Optional[np.ndarray] = None
     structure_pdb: Optional[str] = None
+    similar_peptides: Optional[List[Any]] = None
+    secondary_structure: Optional[Any] = None
+    source_template: Optional[str] = None
     
     def __post_init__(self):
         """Validate sequence format."""

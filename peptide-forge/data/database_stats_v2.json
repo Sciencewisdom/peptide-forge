@@ -1,0 +1,17 @@
+{
+  "total_count": 298,
+  "type_distribution": {
+    "AMP": 177,
+    "CPP": 72,
+    "ACP": 47,
+    "CPP-AMP": 2
+  },
+  "confidence_distribution": {
+    "Low": 169,
+    "High": 79,
+    "Medium": 50
+  },
+  "avg_length": 24.59731543624161,
+  "min_length": 6,
+  "max_length": 50
+}
